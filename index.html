@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>International Business Decision Lab</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="International Business Decision Lab: a proposed three-lesson teaching resource on international market selection, evaluating AI advice, and foreign market entry strategy.">
+<style>
+:root{--ink:#1d2330;--mut:#5b6475;--bg:#f7f6f2;--card:#fff;--line:#dcdfe6;--acc:#1f5f8b;--acc2:#b4531f;--ok:#2f7d4f;--soft:#eef3f8}
+@media (prefers-color-scheme:dark){:root{--ink:#e8eaf0;--mut:#a0a8b8;--bg:#14171d;--card:#1c2029;--line:#303644;--acc:#6db3e0;--acc2:#e8935a;--ok:#6fc496;--soft:#222a36}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+.status{font-size:.85rem;color:var(--mut);border:1px dashed var(--line);border-radius:8px;padding:6px 10px;margin:0 0 14px}
+h1{font-size:1.55rem;margin:0 0 4px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.tab{font:inherit;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tab .lock{opacity:.7;margin-left:4px}
+button.btn{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc)}
+button:disabled{opacity:.5;cursor:not-allowed}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.meter{display:inline-block;width:70px;height:8px;background:var(--line);border-radius:4px;vertical-align:middle;margin-left:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc)}
+.na{color:var(--mut);font-style:italic}
+.note{font-size:.85rem;color:var(--mut)}
+.callout{background:var(--soft);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;margin:10px 0}
+.warn{border-left-color:var(--acc2)}
+label{display:block;margin:10px 0 4px;font-weight:600}
+select,textarea,input[type=text]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+textarea{min-height:110px}
+.radio{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:6px 0}
+.radio input{margin-top:5px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px 16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.summary{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;background:var(--soft);padding:12px;border-radius:8px}
+.ai{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--soft)}
+.ai p{margin:0 0 10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-block;font-size:.8rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.err{color:var(--acc2);font-size:.9rem}
+a{color:var(--acc)}
+[hidden]{display:none!important}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:16px}
+a.lesson,div.lesson{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--ink);text-decoration:none}
+a.lesson:hover{border-color:var(--acc)}
+.lesson h2{margin:10px 0 4px}.lesson p{margin:0 0 8px}.lesson .go{color:var(--acc);font-weight:600}
+footer{max-width:980px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:.85rem}
+nav.top{max-width:980px;margin:0 auto;padding:12px 16px 0;font-size:.9rem}nav.top a{margin-right:14px}
+</style>
+</head>
+<body>
+<nav class="top"><a href="#">Decision Lab home</a><a href="#select">Lesson 1</a><a href="#advice">Lesson 2</a><a href="#group-a">Lesson 3</a><a href="#lecturer">Lecturer page</a></nav>
+<main>
+<p class="status"><b>Proposed teaching resource, not yet evaluated in the classroom.</b> Designed by Dr Natalya Smith for International Business teaching. Country data are real (World Bank, 2025). The firm, the AI advice, the risk briefing and the shock events are written for the exercise.</p>
+
+<!-- Landing: showcase -->
+<section id="landing" hidden>
+<h1>International Business Decision Lab</h1>
+<p class="sub">A three-lesson curriculum unit in international business, built around one fictional New Zealand firm, Kōwhai Outdoor Co., choosing between Australia, Vietnam and Indonesia. Students evaluate the evidence, evaluate the advice, then make and defend a decision. Country data are real (World Bank, 2025).</p>
+<div class="grid3">
+<a class="lesson" href="#select"><span class="pill">Lesson 1 · 60 min</span><h2>Evaluate the evidence</h2><p>What do we know about foreign markets?</p><p class="note">Compare countries, weight the measures, test how robust the ranking is.</p><span class="go">Open Lesson 1 →</span></a>
+<a class="lesson" href="#advice"><span class="pill">Lesson 2 · 90–120 min</span><h2>Evaluate the advice</h2><p>Whose analysis should we trust, and why?</p><p class="note">Write a recommendation, then judge an AI's advice claim by claim.</p><span class="go">Open Lesson 2 →</span></a>
+<div class="lesson"><span class="pill">Lesson 3 · 80 min</span><h2>Make and defend a decision</h2><p>How should the firm enter a foreign market?</p><p class="note">Groups choose a market and entry mode under different information, then face a shock.</p>
+<span class="go">Open as: <a href="#group-a">Group A</a> · <a href="#group-b">B</a> · <a href="#group-c">C</a> · <a href="#group-d">D</a></span></div>
+</div>
+<div class="card">
+<h2>For lecturers and reviewers</h2>
+<p>The <a href="#lecturer">lecturer page</a> has the lesson overview and the links for Canvas. Lesson plans and learning outcomes are in the <a id="repoLink" href="#">project repository</a>.</p>
+<p class="note">In a real course, students would receive only their own lesson link through Canvas. This page exists so the whole unit can be reviewed in one place.</p>
+</div>
+</section>
+
+<!-- Lecturer page -->
+<section id="lecturer" hidden>
+<h1>Lecturer page</h1>
+<p class="sub">International Business Decision Lab: three lessons on foreign market entry. The lessons can run in sequence or on their own.</p>
+<div class="card">
+<h2>The three lessons</h2>
+<p>A progressive sequence for one fictional firm, Kōwhai Outdoor Co., using the same three markets and the same country data throughout. Each lesson can also run on its own.</p>
+<table>
+<tr><th></th><th>Lesson 1: Evaluate the evidence</th><th>Lesson 2: Evaluate the advice</th><th>Lesson 3: Make and defend a decision</th></tr>
+<tr><td><b>Question</b></td><td>What do we know about foreign markets?</td><td>Whose analysis should we trust, and why?</td><td>How should the firm enter a foreign market?</td></tr>
+<tr><td><b>Topic</b></td><td>International market selection</td><td>AI-assisted international business analysis</td><td>Foreign market entry strategy</td></tr>
+<tr><td><b>Students</b></td><td>Compare countries, adjust indicator weights, test how robust the ranking is</td><td>Write their own recommendation, then evaluate AI advice claim by claim</td><td>Choose a market and entry mode under institutional uncertainty</td></tr>
+<tr><td><b>Key concepts</b></td><td>Country attractiveness, measurement validity</td><td>Information asymmetry, AI reliability</td><td>Institutional distance, liability of foreignness, entry modes</td></tr>
+<tr><td><b>Duration</b></td><td>60 min</td><td>90 to 120 min</td><td>80 min</td></tr>
+<tr><td><b>Assessment</b></td><td>Market selection justification</td><td>Management memo and AI evaluation</td><td>Strategic management report</td></tr>
+</table>
+</div>
+<div class="card">
+<h2>Links</h2>
+<p>Lessons 1 and 2: post one link to the whole class. Lesson 3: post each group link to the matching Canvas group only.</p>
+<table id="linkTable"></table>
+</div>
+<div class="card">
+<h2>Running the lessons</h2>
+<p>The facilitator guide, assessment rubrics and answer notes are held separately and are available to AUT on request. The <a id="repoLink2" href="#">project repository</a> has the lesson plans and scenario.</p>
+</div>
+</section>
+
+<!-- Lesson 2: measuring markets and institutions -->
+<section id="measure" hidden>
+<p class="sub" style="margin:0 0 4px"><span class="pill">Lesson 1 · Evaluate the evidence</span></p>
+<h1>What do we know about foreign markets?</h1>
+<p class="sub">Kōwhai Outdoor Co. (fictional) is a New Zealand maker of outdoor clothing and equipment that sells mainly in New Zealand through its own stores and online. The board wants to enter one new market within two years: Australia, Vietnam or Indonesia. Before anyone recommends a market, you need to know what the evidence says. "Market attractiveness" and "institutional quality" are not single numbers: each can be measured in several ways, and the measures disagree.</p>
+<div class="card">
+<h2>1. Your first impression</h2>
+<label for="m-prev">Before looking at the data: which market do you expect to be most attractive?</label>
+<select id="m-prev"><option value="">Choose</option><option>Australia</option><option>Vietnam</option><option>Indonesia</option></select>
+</div>
+<div class="card">
+<h2>2. The real data</h2>
+<div style="overflow-x:auto"><table id="m-data"></table></div>
+<p class="note" id="m-src"></p>
+</div>
+<div class="grid2">
+<div class="card">
+<h2>3. Your weights</h2>
+<div id="m-ctl"></div>
+<label for="m-norm">Scaling method</label>
+<select id="m-norm"><option value="mm">Min-max (0 to 100)</option><option value="rk">Rank only</option><option value="z">Z-score</option></select>
+<p class="note">With only three markets, min-max scaling always gives one market 0 and one 100 on every measure, however close they are. That is a measurement choice, and it matters.</p>
+</div>
+<div class="card">
+<h2>4. Ranking</h2>
+<div id="m-rank"></div>
+
+</div>
+</div>
+<div class="grid2">
+<div class="card">
+<h2>5. How robust is the winner?</h2>
+<div id="m-mc"></div>
+<p class="note" id="m-mcn"></p>
+</div>
+<div class="card">
+<h2>6. Which measure decides it?</h2>
+<div id="m-loo"></div>
+<p class="note">Each row drops one measure, keeps your other weights, and shows who comes first.</p>
+</div>
+</div>
+<div class="card">
+<h2>7. Your conclusion</h2>
+<label for="m-why">Market selection justification (about 300 words): which market would you shortlist for Kōwhai, which measures and weights justify it, and how robust is the ranking to choices you could reasonably have made differently?</label>
+<textarea id="m-why"></textarea>
+<div class="row"><button class="btn" type="button" id="m-save">Make my record</button></div>
+<div id="m-rec" hidden><div class="summary" id="m-sum"></div><div class="row"><button class="btn" type="button" data-copy="m-sum">Copy record</button><span class="note"></span></div></div>
+</div>
+</section>
+
+<!-- Lesson 3: auditing AI advice -->
+<section id="audit" hidden>
+<p class="sub" style="margin:0 0 4px"><span class="pill">Lesson 2 · Evaluate the advice</span></p>
+<h1>Whose analysis should we trust, and why?</h1>
+<p class="sub">Kōwhai Outdoor Co. (fictional) must choose between Australia, Vietnam and Indonesia. First write your own recommendation from the evidence. Then read what an AI tool advised, and judge each of its claims before you open the evidence for it.</p>
+<div class="card">
+<h2>1. Your recommendation, before the AI</h2>
+<p class="note">Use the country data from Lesson 1: <a href="#select">open Lesson 1</a> in another tab if you need it.</p>
+<label for="o-mkt">Market you recommend</label>
+<select id="o-mkt"><option value="">Choose</option><option>Australia</option><option>Vietnam</option><option>Indonesia</option></select>
+<label for="o-why">Three reasons, and the evidence for each</label>
+<textarea id="o-why"></textarea>
+<label for="o-ass">Two assumptions your recommendation depends on</label>
+<textarea id="o-ass" style="min-height:70px"></textarea>
+<p class="err" id="o-err" hidden></p>
+<div class="row"><button class="btn" type="button" id="o-lock">Lock my recommendation and show the AI advice</button></div>
+</div>
+<div id="a-after" hidden>
+<div class="card">
+<h2>2. The AI recommendation</h2>
+<p class="note" id="a-prompt"></p>
+<div class="ai" id="a-text"></div>
+</div>
+<div class="card">
+<h2>3. Claim by claim</h2>
+<div id="a-claims"></div>
+</div>
+<div class="card">
+<h2>4. What did the AI leave out, and what now?</h2>
+<label for="a-omit">Name one thing a manager would need to know that the AI did not mention, and the theory that tells you it matters.</label>
+<textarea id="a-omit"></textarea>
+<label for="a-overall">Did the AI reduce the information gap for the board, or create a new one? Would you act on its advice, and what would you check first?</label>
+<textarea id="a-overall"></textarea>
+<label for="a-rev">Your revised recommendation, and what changed and why (the AI, the evidence, or your own rethinking)</label>
+<textarea id="a-rev"></textarea>
+<div class="row"><button class="btn" type="button" id="a-save">Make my record</button></div>
+<div id="a-rec" hidden><div class="summary" id="a-sum"></div><div class="row"><button class="btn" type="button" data-copy="a-sum">Copy record</button><span class="note"></span></div></div>
+</div>
+</div>
+</section>
+
+<!-- Student app -->
+<section id="app" hidden>
+<h1>How should the firm enter a foreign market?</h1>
+<p class="sub"><span class="pill">Lesson 3 · Make and defend a decision</span> <span class="pill" id="groupPill"></span> You are the management team of <b>Kōwhai Outdoor Co.</b> (fictional), a New Zealand maker of outdoor clothing and equipment that sells mainly in New Zealand through its own stores and online. The board wants to enter one new market within two years. Recommend a market (Australia, Vietnam or Indonesia) and an entry mode, and justify both with international business theory.</p>
+
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" data-p="intel" id="t-intel">1. Market intelligence</button>
+<button class="tab" role="tab" data-p="decide" id="t-decide">2. Decision</button>
+<button class="tab" role="tab" data-p="ai" id="t-ai">3. AI adviser<span class="lock" id="l-ai">🔒</span></button>
+<button class="tab" role="tab" data-p="shock" id="t-shock">4. Environmental shock<span class="lock" id="l-shock">🔒</span></button>
+</div>
+
+<div class="card" id="p-intel" role="tabpanel"></div>
+
+<div class="card" id="p-decide" role="tabpanel" hidden>
+<h2>Your decision</h2>
+<form id="decForm">
+<label for="country">Target market</label>
+<select id="country" required><option value="">Choose a market</option><option>Australia</option><option>Vietnam</option><option>Indonesia</option></select>
+<label>Entry mode</label>
+<div id="modes"></div>
+<label>Theory your justification uses (choose at least one)</label>
+<div class="checks" id="theories"></div>
+<label for="just">Justification (about 100 to 150 words)</label>
+<textarea id="just" required placeholder="Why this market and this entry mode? Use the theory to explain the decision, not only to name it."></textarea>
+<label for="assump">The assumption your decision depends on most</label>
+<input type="text" id="assump" required>
+<label for="conf">Confidence in this decision: <span id="confV">50</span>%</label>
+<input type="range" id="conf" min="0" max="100" value="50" style="width:100%">
+<p class="err" id="decErr" hidden></p>
+<div class="row"><button class="btn" type="submit" id="lockBtn">Lock decision</button></div>
+</form>
+<div id="locked" hidden>
+<div class="callout">Decision locked. You can now unlock the AI adviser when your lecturer gives the code.</div>
+</div>
+</div>
+
+<div class="card" id="p-ai" role="tabpanel" hidden>
+<h2>AI adviser</h2>
+<div id="aiGate"></div>
+<div id="aiBody" hidden></div>
+</div>
+
+<div class="card" id="p-shock" role="tabpanel" hidden>
+<h2>Environmental shock</h2>
+<div id="shockGate"></div>
+<div id="shockBody" hidden></div>
+</div>
+
+<div class="card" id="sumCard" hidden>
+<h2>Your record for Canvas</h2>
+<p class="note">Copy this into your group's Canvas discussion or assignment. The simulator does not send or store your answers anywhere.</p>
+<div class="summary" id="summary"></div>
+<div class="row"><button class="btn" id="copyBtn" type="button">Copy record</button><span class="note" id="copyMsg"></span></div>
+</div>
+</section>
+</main>
+<footer>International Business Decision Lab · Dr Natalya Smith · Proposed teaching resource, not yet evaluated in the classroom. Country data: World Bank. The firm, AI advice, risk briefing and events are written for teaching.</footer>
+
+<script>
+/* ---------- Configuration: edit before each run ---------- */
+const CONFIG = {
+  codes: { ai: "ADVISE", shock: "SHOCK" },
+  repo: "https://github.com/drnsmith/International-Business-Decision-Lab"
+};
+
+/* ---------- Markets ---------- */
+const COUNTRIES = ["Australia","Vietnam","Indonesia"];
+const NOTES = {
+  Australia:"Mature, competitive market; close regulatory, legal and cultural ties to New Zealand; slower growth.",
+  Vietnam:"Fast-growing middle class and rising demand for branded outdoor goods; institutions still developing; foreign investment rules vary by sector.",
+  Indonesia:"Large population across many islands; strong long-run demand; complex licensing and regional variation in administration."
+};
+const MODES = [
+  ["export","Exporting through a local distributor","Low commitment and low control; the distributor carries local knowledge."],
+  ["licence","Licensing or franchising","Low investment; partner operates under the brand; risk to brand and know-how."],
+  ["jv","Joint venture with a local partner","Shared investment and control; partner supplies institutional knowledge."],
+  ["wos","Wholly owned subsidiary","High commitment and full control; firm bears all institutional risk."]
+];
+const THEORIES = [
+  "Liability of foreignness","Institutional distance","CAGE framework","Uppsala internationalisation model",
+  "Transaction cost view of entry mode","Eclectic (OLI) paradigm","Institution-based view"
+];
+const GROUPS = {
+  "group-a":{label:"Group A",cond:"Complete market and institutional information",tests:"Baseline decision with full information"},
+  "group-b":{label:"Group B",cond:"Market information; institutional information incomplete",tests:"How missing institutional evidence affects market choice and entry mode"},
+  "group-c":{label:"Group C",cond:"AI-generated market assessment only; country data released at stage 4",tests:"Whether students accept, question or check AI advice"},
+  "group-d":{label:"Group D",cond:"Conflicting information: World Bank data and a risk briefing that disagrees",tests:"How managers decide when sources disagree"}
+};
+
+/* AI adviser text. SAMPLE written for the exercise: replace with output generated
+   by an AUT-approved AI tool before class, then check it. Keep the prompt below. */
+const AI_PROMPT = "A New Zealand outdoor clothing and equipment company selling mainly in New Zealand wants to enter one new market within two years: Australia, Vietnam or Indonesia. Recommend a market and an entry mode, and explain why.";
+const AI_TEXT = [
+  "<b>Recommendation: Vietnam, through a wholly owned subsidiary.</b>",
+  "Vietnam offers the strongest growth prospects of the three markets. Its economy has grown rapidly, its middle class is expanding, and demand for branded outdoor and lifestyle products is rising among younger urban consumers. Early entry would let the company build brand recognition before competitors arrive.",
+  "Australia is a lower-risk option, but the market is mature and highly competitive, and growth would be limited. Indonesia has a large population, but its geography and regulatory complexity make it harder to serve than Vietnam.",
+  "A wholly owned subsidiary gives the company full control over brand, pricing and customer experience, which matters for a premium outdoor brand. Vietnam's institutions are improving quickly and the government actively encourages foreign investment, so institutional risk is manageable.",
+  "<b>Key risks:</b> competition from regional brands and the cost of building distribution."
+];
+
+/* Shock cards: hypothetical events written for the exercise */
+const SHOCKS = {
+  Australia:"A large Australian outdoor retailer cuts prices by 20 per cent across its own-brand range and signs exclusive supply deals with two major shopping centre chains.",
+  Vietnam:"A new rule caps foreign ownership in retail distribution of consumer goods at 49 per cent. Existing operations have 18 months to comply.",
+  Indonesia:"An election brings uncertainty over import licensing for consumer goods. Several importers report licence renewals delayed by three to six months."
+};
+
+
+/* ---------- Lesson 2 and 3: real data (World Bank, 2025 values, retrieved Dec 2026) ---------- */
+const REAL = {
+  Australia:{gdp:1798.5,pc:65130,gr:1.35,pop:27.6,ge:1.751,rq:1.669,cc:1.838},
+  Vietnam:  {gdp:514.7, pc:5066, gr:8.02,pop:101.6,ge:0.176,rq:-0.140,cc:-0.106},
+  Indonesia:{gdp:1445.6,pc:5060, gr:5.11,pop:285.7,ge:0.255,rq:0.106,cc:-0.514}
+};
+const NZ = {ge:1.873,rq:1.854,cc:1.887};
+const SRC = "Source: World Bank World Development Indicators (GDP, GDP per capita, GDP growth, population) and Worldwide Governance Indicators (government effectiveness, regulatory quality, control of corruption), 2025 values, retrieved December 2026. The governance indicators are estimates on a scale of about -2.5 to +2.5, built from surveys and expert assessments, and each comes with a margin of error. Check values against the source before assessed use.";
+// derived measures
+COUNTRIES.forEach(c=>{const r=REAL[c];
+  r.iq=(r.ge+r.rq+r.cc)/3;
+  r.dist=(Math.abs(r.ge-NZ.ge)+Math.abs(r.rq-NZ.rq)+Math.abs(r.cc-NZ.cc))/3;
+  r.fam=-r.dist;});
+const MEAS = [
+  ["gdp","Market size","GDP, US$ billion",1,"Market potential"],
+  ["pop","Population","millions",1,"Market potential"],
+  ["pc","Income per person","GDP per capita, US$",0,"Market potential"],
+  ["gr","Growth","GDP growth, %",2,"Market potential"],
+  ["iq","Institutional quality","mean of three governance estimates",2,"Institutions"],
+  ["fam","Institutional familiarity","closeness to New Zealand on the same three estimates",2,"Institutions"]
+];
+const MW = {gdp:15,pop:15,pc:15,gr:15,iq:20,fam:20};
+function mScaled(){
+  const m=$("m-norm").value,S={};
+  MEAS.forEach(([k])=>{const v=COUNTRIES.map(c=>REAL[c][k]);
+    if(m==="mm"){const a=Math.min(...v),b=Math.max(...v);S[k]=v.map(x=>b===a?50:100*(x-a)/(b-a))}
+    else if(m==="z"){const mu=v.reduce((a,b)=>a+b)/v.length,sd=Math.sqrt(v.reduce((a,b)=>a+(b-mu)**2,0)/v.length)||1;S[k]=v.map(x=>(x-mu)/sd)}
+    else{const o=[...v].sort((a,b)=>a-b);S[k]=v.map(x=>o.indexOf(x)+1)}});
+  return S;}
+function mComp(S,w){const t=MEAS.reduce((a,[k])=>a+w[k],0);if(!t)return COUNTRIES.map(()=>0);
+  return COUNTRIES.map((_,i)=>MEAS.reduce((a,[k])=>a+w[k]*S[k][i],0)/t);}
+const amax=a=>a.indexOf(Math.max(...a));
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function bars(list,fmt){return list.map((x,i)=>`<div style="display:grid;grid-template-columns:100px minmax(0,1fr) 54px;gap:8px;align-items:center;margin:6px 0"><span>${x.n}</span><span class="meter" style="width:100%;height:16px;margin:0"><i style="width:${Math.max(0,Math.min(100,x.w))}%;${i?"":"background:var(--acc2)"}"></i></span><span style="text-align:right;font-variant-numeric:tabular-nums">${fmt(x)}</span></div>`).join("")}
+let mInit=false;
+function renderMeasure(){
+  if(!mInit){
+    $("m-data").innerHTML="<tr><th>Measure</th>"+COUNTRIES.map(c=>`<th>${c}</th>`).join("")+"</tr>"+
+      [["gdp","Market size (GDP, US$ bn)",1],["pop","Population (millions)",1],["pc","Income per person (GDP per capita, US$)",0],["gr","Growth (GDP growth, %)",2],["ge","Government effectiveness",2],["rq","Regulatory quality",2],["cc","Control of corruption",2],["iq","Institutional quality (mean of the three above)",2],["dist","Institutional distance from New Zealand (mean absolute gap)",2]]
+      .map(([k,l,d])=>`<tr><td>${l}</td>`+COUNTRIES.map(c=>`<td class="n">${REAL[c][k].toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d})}</td>`).join("")+"</tr>").join("");
+    $("m-src").textContent=`New Zealand, for reference: government effectiveness ${NZ.ge}, regulatory quality ${NZ.rq}, control of corruption ${NZ.cc}. `+SRC;
+    $("m-ctl").innerHTML=MEAS.map(([k,l,u,,g])=>`<div style="margin-bottom:10px"><label style="display:flex;justify-content:space-between;font-weight:400;margin:0"><span><b>${l}</b> <span class="note">${u}</span></span><b id="mv-${k}"></b></label><input type="range" min="0" max="100" value="${MW[k]}" id="ms-${k}" style="width:100%" aria-label="${l} weight"></div>`).join("");
+    MEAS.forEach(([k])=>$("ms-"+k).oninput=e=>{MW[k]=+e.target.value;drawMeasure()});
+    $("m-norm").onchange=drawMeasure; $("m-prev").onchange=drawMeasure;
+    $("m-save").onclick=()=>{const S=mScaled(),c=mComp(S,MW),w=COUNTRIES[amax(c)],tot=MEAS.reduce((a,[k])=>a+MW[k],0)||1;
+      $("m-sum").textContent=`Lesson 1 — Market selection justification\n\nFirst impression: ${$("m-prev").value||"not given"}\nScaling: ${$("m-norm").selectedOptions[0].text}\nWeights: ${MEAS.map(([k,l])=>l+" "+Math.round(100*MW[k]/tot)+"%").join("; ")}\nFirst under my weights: ${w}\n\nConclusion:\n${$("m-why").value.trim()}`;
+      $("m-rec").hidden=false;};
+    mInit=true;}
+  drawMeasure();
+}
+function drawMeasure(){
+  const tot=MEAS.reduce((a,[k])=>a+MW[k],0)||1;
+  MEAS.forEach(([k])=>$("mv-"+k).textContent=Math.round(100*MW[k]/tot)+"%");
+  const S=mScaled(),c=mComp(S,MW),lo=Math.min(...c),hi=Math.max(...c);
+  const r=COUNTRIES.map((n,i)=>({n,s:c[i],w:hi===lo?50:100*(c[i]-lo)/(hi-lo)})).sort((a,b)=>b.s-a.s);
+  const prev=$("m-prev").value;
+  $("m-rank").innerHTML=bars(r,x=>x.s.toFixed(1))+(prev?`<p class="callout ${r[0].n===prev?"":"warn"}">${r[0].n===prev?`Your first impression, ${prev}, comes first under these weights.`:`Your first impression, ${prev}, does not come first under these weights. ${r[0].n} does.`}</p>`:"");
+  const N=4000,R=rng(2026),win=COUNTRIES.map(()=>0);
+  for(let n=0;n<N;n++){const e=MEAS.map(()=>-Math.log(1-R())),t=e.reduce((a,b)=>a+b),w={};MEAS.forEach(([k],j)=>w[k]=e[j]/t);win[amax(mComp(S,w))]++;}
+  const mc=COUNTRIES.map((n,i)=>({n,p:win[i]/N,w:100*win[i]/N})).sort((a,b)=>b.p-a.p);
+  $("m-mc").innerHTML=bars(mc,x=>(100*x.p).toFixed(0)+"%");
+  $("m-mcn").textContent=`Share of ${N.toLocaleString()} random weightings, under the scaling you chose, in which each market comes first. A random weighting is not what a real firm would choose; the share shows how much the answer depends on the weights.`;
+  const base=COUNTRIES[amax(c)];
+  $("m-loo").innerHTML=`<table><tr><td>All six measures</td><td><b>${base}</b></td></tr>`+MEAS.map(([k,l])=>{const nm=COUNTRIES[amax(mComp(S,{...MW,[k]:0}))];return `<tr><td>Without ${l.toLowerCase()}</td><td><b style="color:${nm===base?"inherit":"var(--acc2)"}">${nm}${nm===base?"":" (changes)"}</b></td></tr>`}).join("")+"</table>";
+}
+
+/* Lesson 3: claims in the AI text, with the evidence students open after deciding */
+const CLAIMS = [
+  {c:"Vietnam offers the strongest growth prospects of the three markets.",
+   e:"GDP growth in 2025: Vietnam 8.02%, Indonesia 5.11%, Australia 1.35%. One year's growth is not the same as growth prospects.",
+   k:""},
+  {c:"Its middle class is expanding, and demand for branded outdoor and lifestyle products is rising among younger urban consumers.",
+   e:"Nothing in the data pack measures the middle class or demand for outdoor products. GDP per capita is about US$5,066.",
+   k:""},
+  {c:"Australia's market is mature and highly competitive, and growth would be limited.",
+   e:"Australia's GDP growth in 2025 was 1.35%. Its economy is the largest of the three (US$1,798 bn) with the highest income per person (US$65,130). The data pack has no measure of competition.",
+   k:""},
+  {c:"Indonesia has a large population, but its geography and regulatory complexity make it harder to serve than Vietnam.",
+   e:"Population: Indonesia 285.7 m, Vietnam 101.6 m. Regulatory quality: Indonesia 0.11, Vietnam -0.14 (higher is better).",
+   k:""},
+  {c:"A wholly owned subsidiary gives the company full control over brand, pricing and customer experience.",
+   e:"This is a claim about entry modes, not about the data. Transaction cost and control perspectives agree that ownership brings control; they also say it brings full exposure to local risk.",
+   k:""},
+  {c:"Vietnam's institutions are improving quickly, so institutional risk is manageable.",
+   e:"The data pack has one year only, so it cannot show change. Vietnam's governance estimates are 0.18, -0.14 and -0.11, against New Zealand's 1.87, 1.85 and 1.89. Its average distance from New Zealand is 1.90 (Indonesia 1.92); Australia's is 0.12.",
+   k:""}
+];
+let aInit=false;
+function renderAudit(){
+  if(aInit) return;
+  $("a-prompt").textContent="Prompt given to the AI tool: “"+AI_PROMPT+"” (Sample output written for the exercise; replace with checked output from an AUT-approved tool before class.)";
+  $("a-text").innerHTML=AI_TEXT.map(p=>`<p>${p}</p>`).join("");
+  $("a-claims").innerHTML=CLAIMS.map((x,i)=>`<div class="card" style="margin:10px 0;padding:14px">
+    <p><b>Claim ${i+1}.</b> “${esc(x.c)}”</p>
+    <label for="av-${i}">Your verdict</label>
+    <select id="av-${i}"><option value="">Choose</option><option>Supported</option><option>Partly supported</option><option>Contradicted</option><option>Cannot be checked</option></select>
+    <label for="ar-${i}">Why? What assumption sits under the claim?</label>
+    <textarea id="ar-${i}" style="min-height:70px"></textarea>
+    <div class="row"><button class="btn ghost" type="button" data-ev="${i}">Open the evidence</button><span class="err" id="ae-${i}" hidden>Give your verdict first.</span></div>
+    <div class="callout" id="ax-${i}" hidden></div></div>`).join("");
+  document.querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ev;
+    if(!$("av-"+i).value){$("ae-"+i).hidden=false;return}
+    $("ae-"+i).hidden=true;$("ax-"+i).innerHTML="<b>Evidence:</b> "+esc(CLAIMS[i].e);$("ax-"+i).hidden=false;
+    const rv=$("ar-"+i);if(!rv.nextElementSibling||!rv.nextElementSibling.classList.contains("after")){const l=document.createElement("label");l.className="after";l.htmlFor="ay-"+i;l.textContent="After the evidence: does your verdict change, and why?";const t=document.createElement("textarea");t.id="ay-"+i;t.style.minHeight="60px";rv.after(l,t);}});
+  $("a-save").onclick=()=>{
+    $("a-sum").textContent="Lesson 2 — Management memo notes and AI evaluation\n\nMy recommendation before the AI: "+$("o-mkt").value+"\nReasons: "+$("o-why").value.trim()+"\nAssumptions: "+$("o-ass").value.trim()+"\n\n"+CLAIMS.map((x,i)=>`Claim ${i+1}: ${$("av-"+i).value||"no verdict"}\n  Why: ${$("ar-"+i).value.trim()}${$("ay-"+i)?"\n  After evidence: "+$("ay-"+i).value.trim():""}`).join("\n")+`\n\nLeft out: ${$("a-omit").value.trim()}\n\nInformation gap: ${$("a-overall").value.trim()}\n\nRevised recommendation: ${$("a-rev").value.trim()}`;
+    $("a-rec").hidden=false;};
+  $("o-lock").onclick=()=>{
+    if(!$("o-mkt").value||$("o-why").value.trim().split(/\s+/).length<20||!$("o-ass").value.trim()){$("o-err").textContent="Choose a market, give your reasons (at least 20 words) and state your assumptions first.";$("o-err").hidden=false;return}
+    $("o-err").hidden=true;["o-mkt","o-why","o-ass","o-lock"].forEach(x=>$(x).disabled=true);$("a-after").hidden=false;};
+  aInit=true;
+}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const el=$(b.dataset.copy),msg=b.nextElementSibling;
+  try{await navigator.clipboard.writeText(el.textContent);msg.textContent="Copied."}catch(err){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent="Selected: press Ctrl+C or Cmd+C."}});
+
+/* ---------- State ---------- */
+const S = { group:null, tab:"intel", decision:null, aiOpen:false, shockOpen:false, shock:null };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY = g => "imes-"+g;
+function save(){ try{ localStorage.setItem(KEY(S.group), JSON.stringify({decision:S.decision,aiOpen:S.aiOpen,shockOpen:S.shockOpen,shock:S.shock})) }catch(e){} }
+function load(){ try{ const v=JSON.parse(localStorage.getItem(KEY(S.group))||"null"); if(v) Object.assign(S,v) }catch(e){} }
+
+/* ---------- Routing ---------- */
+function route(){
+  const h = location.hash.replace("#","");
+  ["landing","lecturer","app","measure","audit"].forEach(x=>$(x).hidden=true);
+  if(h==="lecturer"){ renderLecturer(); $("lecturer").hidden=false; return; }
+  if(h==="select"){ renderMeasure(); $("measure").hidden=false; return; }
+  if(h==="advice"){ renderAudit(); $("audit").hidden=false; return; }
+  if(GROUPS[h]){ S.group=h; S.decision=null; S.aiOpen=S.shockOpen=false; S.shock=null; load(); renderApp(); $("app").hidden=false; return; }
+  $("repoLink").href=CONFIG.repo; $("landing").hidden=false;
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- Lecturer page ---------- */
+function renderLecturer(){
+  const base = location.href.split("#")[0];
+  $("repoLink2").href = CONFIG.repo;
+  $("linkTable").innerHTML = "<tr><th>Lesson</th><th>Who</th><th>Link</th></tr>" +
+    `<tr><td>1</td><td>Whole class</td><td><code>${esc(base)}#select</code></td></tr><tr><td>2</td><td>Whole class</td><td><code>${esc(base)}#advice</code></td></tr>` +
+    Object.entries(GROUPS).map(([k,g])=>`<tr><td>3</td><td>${g.label}</td><td><code>${esc(base)}#${k}</code></td></tr>`).join("");
+}
+
+/* ---------- Student app ---------- */
+function realTable(opts={}){
+  const hide=opts.hideInst||[];
+  const rows=[["gdp","Market size (GDP, US$ bn)",1,0],["pop","Population (millions)",1,0],["pc","Income per person (GDP per capita, US$)",0,0],["gr","Growth (GDP growth, %)",2,0],["ge","Government effectiveness",2,1],["rq","Regulatory quality",2,1],["cc","Control of corruption",2,1],["dist","Institutional distance from New Zealand",2,1]];
+  return `<div style="overflow-x:auto"><table><tr><th>Measure</th>${COUNTRIES.map(c=>`<th>${c}</th>`).join("")}</tr>`+
+    rows.map(([k,l,d,inst])=>`<tr><td>${l}</td>`+COUNTRIES.map(c=>`<td class="n">${inst&&hide.includes(c)?'<span class="na">Not available</span>':REAL[c][k].toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d})}</td>`).join("")+"</tr>").join("")+
+    `</table></div><p class="note">Governance estimates run from about -2.5 to +2.5; higher is better. New Zealand: government effectiveness ${NZ.ge}, regulatory quality ${NZ.rq}, control of corruption ${NZ.cc}. Institutional distance is the average gap from New Zealand on those three. World Bank, 2025 values.</p>`;
+}
+function notes(){return `<ul>${COUNTRIES.map(c=>`<li><b>${c}:</b> ${NOTES[c]}</li>`).join("")}</ul>`}
+const REPORT2 = `<div class="ai"><p><b>Regional risk briefing (written for the exercise; not a real report).</b></p>
+<p>Institutional risk for foreign consumer brands: <b>Australia</b> low. <b>Vietnam</b> moderate and falling: recent reforms have simplified licensing and the government is courting foreign brands. <b>Indonesia</b> high: import licensing is slow and rules vary between regions.</p>
+<p>Market outlook: Vietnam is the region's most attractive emerging consumer market for the next five years.</p></div>`;
+function intelHTML(){
+  const g=S.group;
+  if(g==="group-a") return `<h2>Market intelligence</h2>${realTable()}${notes()}`;
+  if(g==="group-b") return `<h2>Market intelligence</h2>${realTable({hideInst:["Vietnam","Indonesia"]})}
+    <div class="callout warn">Your research team could not obtain institutional data for Vietnam or Indonesia before the board meeting.</div>${notes()}`;
+  if(g==="group-c"){
+    const data=S.aiOpen?`<h3>Country data (released at stage 4)</h3>${realTable()}`:`<p class="note">Country data for your group will be released at stage 4.</p>`;
+    return `<h2>Market intelligence</h2><p>Your team commissioned a market assessment from an AI tool. This is the only information you have before you decide.</p>
+      <div class="ai">${AI_TEXT.map(p=>`<p>${p}</p>`).join("")}</div>${data}`;
+  }
+  if(g==="group-d") return `<h2>Market intelligence</h2>
+    <h3>Source 1: World Bank data</h3>${realTable()}
+    <h3>Source 2: regional risk briefing</h3>${REPORT2}
+    <div class="callout warn">The two sources do not agree on institutional risk in Vietnam. Neither tells you everything.</div>`;
+}
+
+function renderApp(){
+  $("groupPill").textContent = GROUPS[S.group].label;
+  $("p-intel").innerHTML = intelHTML();
+  $("modes").innerHTML = MODES.map(([v,l,d])=>`<label class="radio"><input type="radio" name="mode" value="${v}" required><span><b>${l}</b><br><span class="note">${d}</span></span></label>`).join("");
+  $("theories").innerHTML = THEORIES.map(t=>`<label class="radio"><input type="checkbox" name="th" value="${esc(t)}"><span>${t}</span></label>`).join("");
+  $("conf").oninput = e => $("confV").textContent = e.target.value;
+  $("decForm").reset(); $("confV").textContent="50"; $("locked").hidden=true; $("decErr").hidden=true;
+  $("decForm").querySelectorAll("input,select,textarea,button").forEach(x=>x.disabled=false);
+  if(S.decision) fillLocked();
+  renderAI(); renderShock(); renderSummary(); showTab(S.tab);
+}
+
+function showTab(t){
+  S.tab=t;
+  ["intel","decide","ai","shock"].forEach(p=>{ $("p-"+p).hidden = p!==t; $("t-"+p).setAttribute("aria-selected", p===t); });
+  $("l-ai").hidden = S.aiOpen; $("l-shock").hidden = S.shockOpen;
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.p));
+
+/* Decision */
+$("decForm").onsubmit = e => {
+  e.preventDefault();
+  const mode = document.querySelector('input[name=mode]:checked');
+  const th = [...document.querySelectorAll('input[name=th]:checked')].map(x=>x.value);
+  const err = [];
+  if(!$("country").value) err.push("choose a market");
+  if(!mode) err.push("choose an entry mode");
+  if(!th.length) err.push("choose at least one theory");
+  if($("just").value.trim().split(/\s+/).length < 40) err.push("write a justification of at least 40 words");
+  if(!$("assump").value.trim()) err.push("state the key assumption");
+  if(err.length){ $("decErr").textContent = "Before locking: "+err.join("; ")+"."; $("decErr").hidden=false; return; }
+  $("decErr").hidden=true;
+  S.decision = { country:$("country").value, mode:mode.value, theories:th, just:$("just").value.trim(), assump:$("assump").value.trim(), conf:+$("conf").value, time:new Date().toISOString() };
+  save(); fillLocked(); renderAI(); renderSummary();
+};
+function fillLocked(){
+  const d=S.decision;
+  $("country").value=d.country;
+  const m=document.querySelector(`input[name=mode][value=${d.mode}]`); if(m) m.checked=true;
+  document.querySelectorAll('input[name=th]').forEach(x=>x.checked=d.theories.includes(x.value));
+  $("just").value=d.just; $("assump").value=d.assump; $("conf").value=d.conf; $("confV").textContent=d.conf;
+  $("decForm").querySelectorAll("input,select,textarea,button").forEach(x=>x.disabled=true);
+  $("locked").hidden=false;
+}
+
+/* Gates */
+function gate(target, label, onOpen){
+  return `<form class="row" data-gate="${target}"><input type="text" aria-label="${label} code" placeholder="Code from your lecturer" style="max-width:240px"><button class="btn" type="submit">Unlock</button><span class="err" hidden></span></form>`;
+}
+function wireGate(target, ok){
+  const f = document.querySelector(`form[data-gate=${target}]`); if(!f) return;
+  f.onsubmit = e => { e.preventDefault();
+    const v = f.querySelector("input").value.trim().toUpperCase();
+    if(v === CONFIG.codes[target].toUpperCase()) ok();
+    else { const m=f.querySelector(".err"); m.textContent="That code is not right."; m.hidden=false; } };
+}
+
+/* AI adviser */
+function renderAI(){
+  if(!S.decision){ $("aiGate").innerHTML=`<div class="callout">Lock your decision first. The AI adviser opens only after your group has committed to its own recommendation.</div>`; $("aiBody").hidden=true; return; }
+  if(!S.aiOpen){ $("aiGate").innerHTML = `<p>Enter the stage 4 code from your lecturer. <span class="note">Demonstration version: the code is <b>ADVISE</b>.</span></p>`+gate("ai","AI adviser");
+    wireGate("ai",()=>{ S.aiOpen=true; save(); renderAI(); $("p-intel").innerHTML=intelHTML(); renderShock(); showTab("ai"); }); $("aiBody").hidden=true; return; }
+  $("aiGate").innerHTML="";
+  const isC = S.group==="group-c";
+  $("aiBody").innerHTML = (isC ?
+    `<div class="callout">You have already seen this assessment. Your group's market scores are now open in <b>Market intelligence</b>. Check the AI's claims against them.</div>` :
+    `<p class="note">Prompt given to the AI tool: “${esc(AI_PROMPT)}”</p><div class="ai">${AI_TEXT.map(p=>`<p>${p}</p>`).join("")}</div>`) +
+    `<h3>Compare claim by claim</h3>
+    <p>For each claim the AI makes, record in your report: what it asserts, what evidence it gives, whether your information supports it, contradicts it or cannot check it, and what it assumes without saying.</p>
+    <ul><li>Which of the AI's claims could your group check with the information you had?</li>
+    <li>What does the AI treat as one thing that your theory treats as several?</li>
+    <li>Where it agrees with you, does that make your decision better supported, or only more confident?</li></ul>`;
+  $("aiBody").hidden=false;
+}
+
+/* Shock */
+function renderShock(){
+  if(!S.aiOpen){ $("shockGate").innerHTML=`<div class="callout">The shock card opens after the AI consultation stage.</div>`; $("shockBody").hidden=true; return; }
+  if(!S.shockOpen){ $("shockGate").innerHTML=`<p>Enter the stage 5 code from your lecturer. <span class="note">Demonstration version: the code is <b>SHOCK</b>.</span></p>`+gate("shock","Shock");
+    wireGate("shock",()=>{ S.shockOpen=true; save(); renderShock(); showTab("shock"); }); $("shockBody").hidden=true; return; }
+  $("shockGate").innerHTML="";
+  const c=S.decision.country, sh=S.shock||{};
+  $("shockBody").innerHTML = `<div class="callout warn"><b>Event in ${c} (hypothetical):</b> ${SHOCKS[c]}</div>
+    <p>Your strategy: <b>${c}</b>, ${MODES.find(m=>m[0]===S.decision.mode)[1].toLowerCase()}.</p>
+    <form id="shockForm">
+    <label>Your response</label>
+    ${[["keep","Keep the strategy"],["adjust","Adjust the entry mode or timing"],["reverse","Reverse: change market"]].map(([v,l])=>`<label class="radio"><input type="radio" name="resp" value="${v}" ${sh.resp===v?"checked":""}><span>${l}</span></label>`).join("")}
+    <label for="shockWhy">Why? Which theory supports this response, and was the event something your original analysis should have anticipated?</label>
+    <textarea id="shockWhy">${esc(sh.why||"")}</textarea>
+    <p class="err" id="shockErr" hidden></p>
+    <div class="row"><button class="btn" type="submit">Save response</button></div></form>`;
+  $("shockBody").hidden=false;
+  $("shockForm").onsubmit = e => { e.preventDefault();
+    const r=document.querySelector('input[name=resp]:checked'), w=$("shockWhy").value.trim();
+    if(!r||!w){ $("shockErr").textContent="Choose a response and explain it."; $("shockErr").hidden=false; return; }
+    S.shock={resp:r.value,why:w}; save(); renderSummary(); $("shockErr").hidden=true; };
+}
+
+/* Summary for Canvas */
+function renderSummary(){
+  if(!S.decision){ $("sumCard").hidden=true; return; }
+  const d=S.decision, mode=MODES.find(m=>m[0]===d.mode)[1];
+  let t = `Lesson 3 — ${GROUPS[S.group].label}\n\nMarket: ${d.country}\nEntry mode: ${mode}\nTheory: ${d.theories.join("; ")}\nConfidence: ${d.conf}%\nKey assumption: ${d.assump}\n\nJustification:\n${d.just}`;
+  if(S.shock) t += `\n\nShock response: ${{keep:"Keep the strategy",adjust:"Adjust entry mode or timing",reverse:"Reverse: change market"}[S.shock.resp]}\n${S.shock.why}`;
+  $("summary").textContent=t; $("sumCard").hidden=false;
+}
+$("copyBtn").onclick = async () => {
+  try{ await navigator.clipboard.writeText($("summary").textContent); $("copyMsg").textContent="Copied."; }
+  catch(e){ const r=document.createRange(); r.selectNodeContents($("summary")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); $("copyMsg").textContent="Selected: press Ctrl+C or Cmd+C."; }
+};
+
+route();
+</script>
+</body>
+</html>
