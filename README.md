@@ -58,7 +58,7 @@ The facilitator guide, assessment rubrics and full table of design decisions are
 The unit comes directly out of my research. My research programme develops and tests ways of measuring international business constructs that are hard to observe directly, such as the quality of a country's institutions, corruption and the uncertainty a foreign firm faces. It also studies how decision-makers use and delegate to AI systems. Each lesson brings one part of that work into the classroom:
 
 - **Lesson 1, measurement.** Institutional quality and market attractiveness are not things a firm can see. They are scores someone has built, and different measures rank the same countries differently. Students meet this problem directly when the ranking changes with the measures they choose.
-- **Lesson 2, decision-making with AI.** Whether AI advice reduces information asymmetry or introduces new biases is an open question in my research. Students test it on an AI recommendation of their own.
+- **Lesson 2, decision-making with AI.** Whether AI advice reduces information asymmetry or introduces new biases is an open question in my research. Students test that question on an AI recommendation.
 - **Lesson 3, institutions and strategy.** Institutional distance and the liability of foreignness are the constructs my research measures. Students use them to choose how, not only where, to enter.
 
 The unit draws on the general questions behind my research. It does not present unpublished findings to students.
@@ -72,15 +72,14 @@ The application is a single web page. It runs in any browser on a laptop, tablet
 3. **Lesson 3 group conditions.** Each group receives its own link, posted to the matching Canvas group, so students do not see which condition the others have.
 4. **Staged reveal.** In Lesson 2, the AI advice appears only after a student locks their own recommendation, and each claim's evidence opens only after a verdict. In Lesson 3, the AI adviser opens only after a group locks its decision and enters the stage 4 code; the shock needs the stage 5 code.
 5. **Records.** Each lesson produces a written record that students copy into a Canvas discussion or assignment. Canvas holds the record; the application holds nothing. Progress in Lesson 3 is kept in the student's own browser, so a page reload does not lose a locked decision.
-6. **Students who cannot attend.** The links and codes are posted in Canvas after class, with a recorded or written debrief, so students can complete any lesson asynchronously against the same expectations. This extends the asynchronous tutorial design I used at the University of Liverpool.
-7. **Fallback.** A printable version of the data, the AI recommendation, the risk briefing and the shock cards is kept for a class where the network fails.
+6. **Students who cannot attend.** The links and codes are posted in Canvas after class, with a recorded or written debrief, so students can complete any lesson asynchronously against the same expectations.
+7. **Fallback.** A lecturer can print the data, the AI recommendation, the risk briefing and the shock cards for a class where the network fails.
 
 ## Inclusive design
 
 - Group roles in Lesson 3 (data analyst, theory lead, AI checker, report writer) let students contribute different strengths.
 - Structured steps and record templates give students without quantitative training a clear way into the evidence.
-- Treating AI output as something to examine helps students writing in a second language use it without depending on it.
-- The scenario can be extended with a case of a Māori-owned exporting firm, developed with colleagues who lead Te Tiriti o Waitangi practice at AUT.
+- Treating AI output as something to examine is intended to help students writing in a second language use it without depending on it.
 - Every lesson can be completed asynchronously.
 
 ## Technical
